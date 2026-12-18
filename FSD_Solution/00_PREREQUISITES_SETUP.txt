@@ -58,3 +58,13 @@ Workflow for ANY question:
      README.txt).
   4. Run the "How to Run & Verify Output" command!
 ================================================================================
+
+
+
+
+curl -X POST http://localhost:3000/submit \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Anush","email":"anush@example.com","age":22}'
+
+
+code . --no-sandbox --user-data-dir="/root/.vscode-root"
