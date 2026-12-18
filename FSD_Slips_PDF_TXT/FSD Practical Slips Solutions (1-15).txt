@@ -1,0 +1,2178 @@
+Slip no:1
+Q1. Write an Angular 13 component for addition of two numbers using ngModel, property binding
+and interpolation. And also demonstrate *ngIf, [disabled] and (click) directives on button component.
+[15 Marks]
+Steps to Create:
+1. Create Angular 13 project: `ng new addition-app --routing=false --style=css` (Blog uses `ng new slip1`)
+2. Navigate into directory: `cd addition-app`
+3. Import `FormsModule` in `src/app/app.module.ts` to enable two-way binding with `[(ngModel)]`
+4. Define numbers `num1`, `num2`, `result`, `disableButton`, and `showResult` properties in
+`src/app/app.component.ts`
+5. Implement `add()` method calculating sum and disabling the button component
+6. Bind template inputs via `[(ngModel)]`, button via `(click)` and `[disabled]`, and result heading via `*ngIf` in
+`src/app/app.component.html`
+Code (src/app/app.component.ts):
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  num1: number = 0;
+  num2: number = 0;
+  result: number = 0;
+  disableButton: boolean = false;
+  showResult: boolean = false;
+
+  add(): void {
+    this.result = this.num1 + this.num2;
+    this.disableButton = true;  // Disable the button after calculation
+    this.showResult = true;      // Show the computed result
+  }
+}
+Code (src/app/app.component.html):
+<div>
+    <h2>Add Two Numbers</h2>
+
+    <label>
+      First Number:
+      <input type="number" [(ngModel)]="num1">
+    </label>
+    <br>
+
+    <label>
+      Second Number:
+      <input type="number" [(ngModel)]="num2">
+    </label>
+    <br><br>
+
+    <button (click)="add()" [disabled]="disableButton">
+      Compute Sum
+    </button>
+    <br><br>
+
+    <h3 *ngIf="showResult">
+      Result: {{ result }}
+    </h3>
+</div>
+Code (src/app/app.module.ts):
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
+import { AppComponent } from './app.component';
+
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,FormsModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+Steps to Execute:
+1. Run Angular development server: `ng serve -o`
+2. Open web browser and navigate to `http://localhost:4200/`
+3. Enter First Number (e.g., 25) and Second Number (e.g., 17)
+4. Click on `Compute Sum` button. Observe `Result: 42` displays and button becomes disabled
+
+Output: -
+
+Signature:   Date:
+
+Q2. Create a Node.js application that reads data from multiple files asynchronously using promises
+and async/await. [15 Marks]
+Steps to Create:
+1. Create project directory: `mkdir async-files && cd async-files`
+2. Initialize Node project: `npm init -y`
+3. Create sample input text files: `file1.txt`, `file2.txt`, and `file3.txt`
+4. Implement `app.js` using Node.js built-in `fs.promises` module and `Promise.all` with `async/await`
+Code (file1.txt):
+Hello, this is File 1.
+Code (file2.txt):
+Hello, this is File 2.
+Code (file3.txt):
+Hello, this is File 3.
+Code (app.js):
+const fs = require("fs").promises;
+
+// Function to read multiple files
+async function readMultipleFiles() {
+    try {
+        // Create promises for reading files
+        const file1 = fs.readFile("file1.txt", "utf8");
+        const file2 = fs.readFile("file2.txt", "utf8");
+        const file3 = fs.readFile("file3.txt", "utf8");
+
+        // Wait for all promises to complete
+        const data = await Promise.all([file1, file2, file3]);
+
+        // Display the contents
+        console.log("File 1 Data:", data[0]);
+        console.log("File 2 Data:", data[1]);
+        console.log("File 3 Data:", data[2]);
+
+    } catch (error) {
+        console.log("Error reading files:", error);
+    }
+}
+
+// Call the function
+readMultipleFiles();
+Steps to Execute:
+1. Navigate to project folder: `cd async-files`
+2. Execute the application using Node.js runtime: `node app.js`
+3. Verify console prints asynchronous read output for all three files
+
+Output: -
+
+Signature:   Date:
+
+Slip no:2
+Q1. Write an Angular 13 application to print details of bank (bank name, MICR code, IFSC code,
+address etc.) in tabular form using *ngFor. [15 Marks]
+Steps to Create:
+1. Create Angular 13 project: `ng new bank-details --routing=true --style=css`
+2. Navigate into directory: `cd bank-details`
+3. Define TypeScript interface `Bank` with fields: `name`, `micr`, `ifsc`, and `address` in `src/app/app.component.ts`
+4. Create `banks: Bank[]` array populated with HDFC, SBI, and TJSB records
+5. Construct HTML table iterating over `banks` using `*ngFor="let bank of banks"` in `src/app/app.component.html`
+6. Import `FormsModule` and `AppRoutingModule` in `src/app/app.module.ts`
+Code (src/app/app.component.ts):
+import { Component } from '@angular/core';
+interface Bank {
+  name: string;
+  micr: string;
+  ifsc: string;
+  address: string;
+}
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  banks: Bank[] = [
+    {
+      name: 'HDFC',
+      micr: '123456789',
+      ifsc: 'FNB0001234',
+      address: 'Chinchwad'
+    },
+    {
+      name: 'SBI',
+      micr: '987654321',
+      ifsc: 'PTB0009876',
+      address: 'Pimpri'
+    },
+    {
+      name: 'TJSB',
+      micr: '987654323',
+      ifsc: 'TJB0009876',
+      address: 'Pune'
+    },
+  ];
+}
+Code (src/app/app.component.html):
+<div>
+<h2>Bank Details</h2>
+<table>
+<thead>
+<tr>
+<th>Bank Name</th>
+<th>MICR Code</th>
+<th>IFSC Code</th>
+
+<th>Address</th>
+</tr>
+</thead>
+<tbody>
+<tr *ngFor="let bank of banks">
+<td>{{ bank.name }}</td>
+<td>{{ bank.micr }}</td>
+<td>{{ bank.ifsc }}</td>
+<td>{{ bank.address }}</td>
+</tr>
+</tbody>
+</table>
+</div>
+Code (src/app/app.module.ts):
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,FormsModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+Steps to Execute:
+1. Start development server: `ng serve -o`
+2. Open browser at `http://localhost:4200/`
+3. Inspect the table presenting Bank Name, MICR Code, IFSC Code, and Address
+
+Output: -
+
+Signature:   Date:
+
+Q2. Create a simple Angular 13 application that fetches data from an API using HttpClient.
+Implement an Observable to fetch data from an API endpoint. [15 Marks]
+Steps to Create:
+1. Create Angular 13 project: `ng new httpclient-student --routing=true --style=css` (Blog uses `ng new student`)
+2. Navigate into directory and install compatible in-memory mock API: `npm install angular-in-memory-web-
+api@0.11.0 --legacy-peer-deps`
+3. Create `src/app/in-memory-data.service.ts` simulating API database with student records
+4. Generate service: `ng generate service studentdata` and implement `getBooks(): Observable<Student[]>` with `tap`,
+`filter`, and `map` operators
+5. Configure `HttpClientModule` and `HttpClientInMemoryWebApiModule.forRoot(InMemoryDataService)` in
+`src/app/app.module.ts`
+6. Consume Observable stream directly using `async` pipe in `src/app/app.component.html`
+Code (src/app/in-memory-data.service.ts):
+import { InMemoryDbService } from 'angular-in-memory-web-api';
+export class InMemoryDataService implements InMemoryDbService {
+createDb() {
+const students = [
+{ id: 11, grade:'A', name: 'Kale swapnil' },
+{ id: 12,grade:'A', name: 'Gaikwad sanjay' },
+{ id: 13, grade:'B',name: 'Sham Sundar' },
+{ id: 14, grade:'A',name: 'Pawar Kartik' },
+{ id: 15, grade:'B',name: 'Kadam ram' },
+{ id: 16,grade:'A', name: 'Ravi Sharma' }
+];
+return { students };
+}
+}
+Code (src/app/studentdata.service.ts):
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { map, filter, tap } from 'rxjs/operators';
+export interface Student {
+id: number;
+grade: string;
+name: string;
+}
+@Injectable({
+providedIn: 'root'
+
+})
+export class StudentdataService {
+private apiUrl = 'api/students'; // Adjust the URL to your actual endpoint
+constructor(private http: HttpClient) { }
+getBooks(): Observable<Student[]> {
+return this.http.get<Student[]>(this.apiUrl).pipe(
+// Log the raw data
+tap(data => console.log('Raw Data:', data)),
+// Ensure data is present and filter students with grade 'A'
+filter((students: Student[]) => students.length > 0),
+map((students: Student[]) =>
+students
+.filter(student => student.grade === 'A') // Only students with grade 'A'
+.map(student => ({
+...student,
+
+name: student.name.toUpperCase() // Capitalize names
+}))
+),
+// Log the transformed data
+tap(data => console.log('Transformed Data:', data))
+);
+}
+}
+Code (src/app/app.component.ts):
+import { Component,OnInit } from '@angular/core';
+import {StudentdataService, Student} from './studentdata.service'
+import { Observable } from 'rxjs';
+@Component({
+selector: 'app-root',
+templateUrl: './app.component.html',
+styleUrls: ['./app.component.css']
+})
+export class AppComponent implements OnInit {
+title = 'student';
+students$!:Observable<Student[]>;
+
+constructor(private studentds: StudentdataService) { }
+ngOnInit(): void {
+this.students$=this.studentds.getBooks();
+}
+}
+Code (src/app/app.module.ts):
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+//import
+import { HttpClientModule } from '@angular/common/http';
+import { HttpClientInMemoryWebApiModule } from 'angular-in-memory-web-api';
+import { InMemoryDataService } from './in-memory-data.service';
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+@NgModule({
+declarations: [
+AppComponent
+],
+imports: [
+BrowserModule,
+AppRoutingModule,
+BrowserModule,
+HttpClientModule,
+HttpClientInMemoryWebApiModule.forRoot(InMemoryDataService)
+],
+providers: [],
+bootstrap: [AppComponent]
+})
+export class AppModule { }
+Code (src/app/app.component.html):
+<h1>Heroes</h1>
+<ul>
+<li *ngFor="let student of students$ | async">
+{{student.id}} {{ student.name }}</li>
+</ul>
+
+Steps to Execute:
+1. Run `ng serve -o` in project directory
+2. Navigate to `http://localhost:4200/` and verify Grade 'A' student records in uppercase
+3. Open F12 Developer Tools console to view `Raw Data:` and `Transformed Data:` logs
+
+Output: -
+
+Signature:   Date:
+
+Slip no:3
+Q1. Write an Angular 13 component to display list of games stored in an array on click of button
+using (click) and also demonstrate ngOnInit and interpolation. [15 Marks]
+Steps to Create:
+1. Create Angular 13 project: `ng new game-list --routing=false --style=css`
+2. In `src/app/app.component.ts`, implement `OnInit` interface with lifecycle hook `ngOnInit()`
+3. Define `games: string[]` (initially empty) and `showGamesList = false`
+4. Create `showGames()` method populating games (Minecraft, Basketball, Football, kho-kho, Cricket)
+5. Bind `(click)="showGames()"` to button and render list items with `*ngIf` and `*ngFor` in
+`src/app/app.component.html`
+Code (src/app/app.component.ts):
+import { Component, OnInit } from '@angular/core';
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent implements OnInit {
+  title = 'Angular 13 Game List';
+  games: string[] = [];
+  showGamesList = false;
+  constructor() {}
+  ngOnInit(): void {
+    // Initialize any default values here
+    this.games = []; // Empty by default
+  }
+  showGames(): void {
+    this.games = [
+      'Minecraft',
+      'Basketball',
+      'Football',
+      'kho-kho',
+      'Cricket'
+    ];
+    this.showGamesList = true;
+  }
+}
+Code (src/app/app.component.html):
+<h1>{{ title }}</h1>
+<button (click)="showGames()">Show Games</button>
+<ul *ngIf="showGamesList">
+<li *ngFor="let game of games">{{ game }}</li>
+</ul>
+Steps to Execute:
+1. Execute `ng serve -o`
+2. Navigate to `http://localhost:4200/`
+3. Click on `Show Games` button to reveal the game array items via interpolation
+
+Output: -
+
+Signature:   Date:
+
+Q2. Find a company with a workforce greater than 30 in the array (use find by id method). [15
+Marks]
+Steps to Create:
+1. Create Angular 13 project: `ng new company-search --routing=false --style=css`
+2. Define `Company` interface (`id`, `name`, `workforce`) in `src/app/app.component.ts`
+3. Initialize array of company objects (`Alpha Corp: 25`, `Beta Ltd: 45`, `Gamma LLC: 30`)
+4. Implement `findCompany()` method executing `this.companies.find(c => c.workforce > 30)`
+5. Render match details in `src/app/app.component.html` using `*ngIf` and `ng-template #notFound`
+Code (src/app/app.component.ts):
+import { Component } from '@angular/core';
+interface Company {
+  id: number;
+  name: string;
+  workforce: number;
+}
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  companies: Company[] = [
+    { id: 1, name: 'Alpha Corp', workforce: 25 },
+    { id: 2, name: 'Beta Ltd', workforce: 45 },
+    { id: 3, name: 'Gamma LLC', workforce: 30 }
+  ];
+  foundCompany?: Company;
+  findCompany(): void {
+    this.foundCompany = this.companies.find(c => c.workforce > 30);
+  }
+}
+Code (src/app/app.component.html):
+<div class="container">
+<h2>Company Search by Workforce</h2>
+<button (click)="findCompany()">
+Find Company with Workforce > 30
+</button>
+<div *ngIf="foundCompany; else notFound">
+<h3>Found Company:</h3>
+<p><strong>ID:</strong> {{ foundCompany.id }}</p>
+<p><strong>Name:</strong> {{ foundCompany.name }}</p>
+<p><strong>Workforce:</strong> {{ foundCompany.workforce }}</p>
+</div>
+<ng-template #notFound>
+<p>No company found with workforce greater than 30.</p>
+</ng-template>
+</div>
+Steps to Execute:
+1. Run `ng serve -o`
+2. Visit `http://localhost:4200/` and click `Find Company with Workforce > 30`
+3. Verify Beta Ltd (ID: 2, Workforce: 45) displays on the UI
+
+Output: -
+
+Signature:   Date:
+
+Slip no:4
+Q1. Fetch the details using *ngFor in Angular 13. [15 Marks]
+Steps to Create:
+1. Create Angular 13 project: `ng new student-details --routing=false --style=css`
+2. Populate `students` array (`id`, `name`, `course`, `marks`) in `src/app/app.component.ts`
+3. Iterate through `students` in `src/app/app.component.html` using `*ngFor="let s of students"`
+Code (src/app/app.component.ts):
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  title = 'student';
+  students=[
+    { id:1,name:'sonu',course:'FYBSc',marks:60 },
+    { id:2,name:'Ram',course:'FYBSc',marks:60 },
+    { id:1,name:'sonu',course:'FYBSc',marks:60 }
+  ];
+}
+Code (src/app/app.component.html):
+<h2>Student data</h2>
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Course</th>
+    <th>Marks</th>
+  </tr>
+  <tr *ngFor="let s of students">
+    <td>{{ s.id }}</td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.course }}</td>
+    <td>{{ s.marks }}</td>
+  </tr>
+</table>
+Steps to Execute:
+1. Run `ng serve -o`
+2. Navigate to `http://localhost:4200/`
+3. Verify all student rows are displayed in the table
+
+Output: -
+
+Signature:   Date:
+
+Q2. Express.js application to include middleware for parsing request bodies (e.g., JSON, form data)
+and validating input data. [15 Marks]
+Steps to Create:
+1. Create directory and initialize Node project: `mkdir express-middleware-validation && cd express-middleware-
+validation && npm init -y`
+2. Install packages: `npm install express body-parser express-validator`
+3. Mount `bodyParser.json()` and `bodyParser.urlencoded({ extended: true })` middleware in `server.js`
+4. Define validation rules using `body('name')`, `body('email')`, and `body('age')` on `POST /submit`
+5. Return HTTP 400 with `errors.array()` on failure, or HTTP 200 with `Data received successfully` on valid input
+Code (server.js):
+const express = require('express');
+const { body, validationResult } = require('express-validator');
+const bodyParser = require('body-parser');
+
+const app = express();
+const port = 3000;
+
+// Middleware to parse JSON data
+app.use(bodyParser.json());
+
+// Middleware to parse form data
+app.use(bodyParser.urlencoded({ extended: true }));
+
+// Route with input validation
+app.post('/submit', [
+
+    body('name')
+        .isString()
+        .withMessage('Name must be a string')
+        .notEmpty()
+        .withMessage('Name is required'),
+
+    body('email')
+        .isEmail()
+        .withMessage('Valid email is required')
+        .normalizeEmail(),
+
+    body('age')
+        .isInt({ min: 18 })
+        .withMessage('Age must be a number and at least 18')
+
+], (req, res) => {
+
+    // Check validation errors
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+        return res.status(400).json({
+            errors: errors.array()
+        });
+    }
+
+    // Get data from request body
+    const { name, email, age } = req.body;
+
+    // Send successful response
+    res.status(200).json({
+
+        message: 'Data received successfully',
+        data: {
+            name,
+            email,
+            age
+        }
+    });
+});
+
+// Start server
+app.listen(port, () => {
+    console.log(`Server is running at http://localhost:${port}`);
+});
+Steps to Execute:
+1. Start Express server: `node server.js`
+2. Send POST request to `http://localhost:3000/submit` with valid JSON payload
+3. Send invalid POST payload to observe HTTP 400 validation errors
+
+Output: -
+
+Signature:   Date:
+
+Slip no:5
+Q1. Create a simple Angular 13 component that takes input data and displays it. [15 Marks]
+Steps to Create:
+1. Create Angular 13 project: `ng new input-component-app --routing=false --style=css`
+2. Generate child component: `ng g c user`
+3. Declare `@Input() userName!: string;` and `@Input() userEmail!: string;` in `src/app/user/user.component.ts`
+4. Render `userName` and `userEmail` in `src/app/user/user.component.html`
+5. Pass parent properties `name` and `email` via `<app-user [userName]="name" [userEmail]="email"></app-user>`
+in `src/app/app.component.html`
+Code (src/app/user/user.component.ts):
+import { Component, OnInit, Input } from '@angular/core';
+@Component({
+  selector: 'app-user',
+  templateUrl: './user.component.html',
+  styleUrls: ['./user.component.css']
+})
+export class UserComponent implements OnInit {
+  @Input() userName!: string;
+  @Input() userEmail!: string;
+  constructor() { }
+  ngOnInit(): void {
+    console.log("Username:", this.userName);
+    console.log("User Email:", this.userEmail);
+  }
+}
+Code (src/app/user/user.component.html):
+<h3>User Info</h3>
+<p>Name: {{ userName }}</p>
+<p>Email: {{ userEmail }}</p>
+Code (src/app/app.component.ts):
+import { Component } from '@angular/core';
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  title = 'inputcomponent';
+  name = 'Soham kale';
+  email = 'soham.kale@example.com';
+}
+Code (src/app/app.component.html):
+<h2>{{ title }}</h2>
+<!-- Passing data to child component -->
+<app-user [userName]="name" [userEmail]="email"></app-user>
+Steps to Execute:
+1. Start project: `ng serve -o`
+2. Navigate to `http://localhost:4200/`
+3. Confirm parent data (`Soham kale`, `soham.kale@example.com`) renders in child component and logs to console
+
+Output: -
+
+Signature:   Date:
+
+Q2. Implement a simple server using Node.js. [15 Marks]
+Steps to Create:
+1. Create directory and initialize Node project: `mkdir node-simple-server && cd node-simple-server && npm init -y`
+2. Create TCP server `Netw.js` using built-in `net.createServer()` listening on port `3000`
+3. Handle `data`, `end`, and `error` events for concurrent client connections
+4. Create client scripts `C1.js` and `c2.js` using `net.createConnection({ port: 3000 })`
+Code (Netw.js):
+const net = require('net');
+
+// Create the server
+const server = net.createServer((socket) => {
+    console.log('Client connected');
+
+    // Handle incoming data from the client
+    socket.on('data', (data) => {
+        console.log(`Client says: ${data}`);
+        socket.write(`Server received: ${data}`);
+    });
+
+    // Handle client disconnection
+    socket.on('end', () => {
+        console.log('Client disconnected');
+    });
+
+    // Handle errors
+    socket.on('error', (err) => {
+        console.log(`Error: ${err.message}`);
+    });
+});
+
+// Server listens on port 3000
+server.listen(3000, () => {
+    console.log('Server is listening on port 3000');
+});
+Code (C1.js):
+const net = require('net');
+
+// Connect to the server
+const client = net.createConnection({ port: 3000 }, () => {
+    console.log('Connected to server');
+    client.write('Hello from Client!');
+});
+
+// Receive data from the server
+client.on('data', (data) => {
+    console.log(`Server says: ${data}`);
+    client.end(); // Disconnect after receiving response
+});
+
+// Handle client disconnection
+client.on('end', () => {
+    console.log('Disconnected from server');
+});
+Code (c2.js):
+const net = require('net');
+
+// Connect to the server
+const client = net.createConnection({ port: 3000 }, () => {
+    console.log('Connected to server');
+    client.write('Hello from Client 2..........!');
+});
+
+// Receive data from the server
+client.on('data', (data) => {
+    console.log(`Server says: ${data}`);
+    client.end(); // Disconnect after receiving response
+});
+
+// Handle client disconnection
+client.on('end', () => {
+    console.log('Disconnected from server');
+});
+Steps to Execute:
+1. Start server in Terminal 1: `node Netw.js`
+2. Run clients in Terminal 2: `node C1.js` and `node c2.js`
+3. Verify server and client console output for concurrent connections
+
+Output: -
+
+Signature:   Date:
+
+Slip no:6
+Q1. Develop an Express.js application that defines routes for Create and Read operations on a
+resource (products). [15 Marks]
+Steps to Create:
+1. Create project directory: `mkdir express-products && cd express-products && npm init -y`
+2. Install Express: `npm install express`
+3. Mount `express.json()` middleware and initialize `let products = [];` in `server.js`
+4. Define `POST /products` route validating `name` and `price` and returning HTTP 201
+5. Define `GET /products` route returning all stored products
+Code (server.js):
+const express = require('express');
+
+const app = express();
+const port = 3000;
+
+// Middleware to parse JSON data
+app.use(express.json());
+
+// In-memory product data
+let products = [];
+
+// ------------------------------------
+// CREATE - Add a new product
+// ------------------------------------
+app.post('/products', (req, res) => {
+
+    // Get product data from request body
+    const { name, price } = req.body;
+
+    // Validate input
+    if (!name || !price) {
+        return res.status(400).json({
+            message: 'Name and price are required.'
+        });
+    }
+
+    // Create new product
+    const newProduct = {
+        id: products.length + 1,
+        name: name,
+        price: price
+    };
+
+    // Add product to array
+    products.push(newProduct);
+
+    // Send response
+    res.status(201).json({
+        message: 'Product created successfully',
+        product: newProduct
+    });
+});
+
+// ------------------------------------
+// READ - Get all products
+
+// ------------------------------------
+app.get('/products', (req, res) => {
+
+    res.status(200).json(products);
+
+});
+
+// ------------------------------------
+// Start the server
+// ------------------------------------
+app.listen(port, () => {
+
+    console.log(`Server is running on http://localhost:${port}`);
+
+});
+Steps to Execute:
+1. Start server: `node server.js`
+2. Test POST: send JSON `{"name":"Laptop","price":50000}` to `http://localhost:3000/products`
+3. Test GET: request `http://localhost:3000/products`
+
+Output: -
+
+Signature:   Date:
+
+Q2. Find a company with a workforce greater than 30 in the array. (Using find by id method). [15
+Marks]
+Steps to Create:
+1. Create Angular 13 project: `ng new company-workforce --routing=false --style=css`
+2. Define `Company` interface and `companies` array in `src/app/app.component.ts`
+3. Implement `findCompany()` method invoking `this.companies.find(c => c.workforce > 30)`
+4. Display matched company data using `*ngIf` and interpolation in `src/app/app.component.html`
+Code (src/app/app.component.ts):
+import { Component } from '@angular/core';
+interface Company {
+  id: number;
+  name: string;
+  workforce: number;
+}
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  companies: Company[] = [
+    { id: 1, name: 'Alpha Corp', workforce: 25 },
+    { id: 2, name: 'Beta Ltd', workforce: 45 },
+    { id: 3, name: 'Gamma LLC', workforce: 30 }
+  ];
+  foundCompany?: Company;
+  findCompany(): void {
+    this.foundCompany = this.companies.find(c => c.workforce > 30);
+  }
+}
+Code (src/app/app.component.html):
+<div class="container">
+<h2>Company Search by Workforce</h2>
+<button (click)="findCompany()">
+Find Company with Workforce > 30
+</button>
+<div *ngIf="foundCompany; else notFound">
+<h3>Found Company:</h3>
+<p><strong>ID:</strong> {{ foundCompany.id }}</p>
+<p><strong>Name:</strong> {{ foundCompany.name }}</p>
+<p><strong>Workforce:</strong> {{ foundCompany.workforce }}</p>
+</div>
+<ng-template #notFound>
+<p>No company found with workforce greater than 30.</p>
+</ng-template>
+</div>
+Steps to Execute:
+1. Run `ng serve -o`
+2. Open `http://localhost:4200/` and click `Find Company with Workforce > 30`
+3. Verify Beta Ltd (ID: 2, Workforce: 45) is displayed
+
+Output: -
+
+Signature:   Date:
+
+Slip no:7
+Q1. Create a Node.js application that reads data from multiple files asynchronously using promises
+and async/await. [15 Marks]
+Steps to Create:
+1. Create project: `mkdir async-file-reader && cd async-file-reader && npm init -y`
+2. Create input files `file1.txt`, `file2.txt`, and `file3.txt`
+3. Implement `readMultipleFiles()` in `app.js` using `require("fs").promises` and `Promise.all` with `async/await`
+Code (file1.txt):
+Hello, this is File 1.
+Code (file2.txt):
+Hello, this is File 2.
+Code (file3.txt):
+Hello, this is File 3.
+Code (app.js):
+const fs = require("fs").promises;
+
+// Function to read multiple files
+async function readMultipleFiles() {
+    try {
+        // Create promises for reading files
+        const file1 = fs.readFile("file1.txt", "utf8");
+        const file2 = fs.readFile("file2.txt", "utf8");
+        const file3 = fs.readFile("file3.txt", "utf8");
+
+        // Wait for all promises to complete
+        const data = await Promise.all([file1, file2, file3]);
+
+        // Display the contents
+        console.log("File 1 Data:", data[0]);
+        console.log("File 2 Data:", data[1]);
+        console.log("File 3 Data:", data[2]);
+
+    } catch (error) {
+        console.log("Error reading files:", error);
+    }
+}
+
+// Call the function
+readMultipleFiles();
+Steps to Execute:
+1. Navigate into project: `cd async-file-reader`
+2. Execute script: `node app.js`
+3. Observe multi-file asynchronous readout in terminal
+
+Output: -
+
+Signature:   Date:
+
+Q2. Develop an Express.js application that defines routes for Create and Read operations on a
+resource (User). [15 Marks]
+Steps to Create:
+1. Create project directory: `mkdir express-users && cd express-users && npm init -y`
+2. Install Express: `npm install express`
+3. Mount `express.json()` middleware and initialize `let users = [];` in `server.js`
+4. Define `POST /users` route validating `name` and `email` and `GET /users` route retrieving all users
+Code (server.js):
+const express = require('express');
+
+const app = express();
+const port = 3000;
+
+// Middleware to parse JSON data
+app.use(express.json());
+
+// In-memory user data
+let users = [];
+
+// ------------------------------------
+// CREATE - Add a new user
+// ------------------------------------
+app.post('/users', (req, res) => {
+
+    // Get user data from request body
+    const { name, email } = req.body;
+
+    // Validate input
+    if (!name || !email) {
+        return res.status(400).json({
+            message: 'Name and email are required.'
+        });
+    }
+
+    // Create new user
+    const newUser = {
+        id: users.length + 1,
+        name: name,
+        email: email
+    };
+
+    // Add user to array
+    users.push(newUser);
+
+    // Send response
+    res.status(201).json({
+        message: 'User created successfully',
+        user: newUser
+    });
+});
+
+// ------------------------------------
+// READ - Get all users
+// ------------------------------------
+app.get('/users', (req, res) => {
+
+    res.status(200).json(users);
+
+});
+
+// ------------------------------------
+// Start the server
+// ------------------------------------
+app.listen(port, () => {
+
+    console.log(`Server is running on http://localhost:${port}`);
+
+});
+Steps to Execute:
+1. Start server: `node server.js`
+2. Test POST: send JSON `{"name":"Pooja","email":"pooja@example.com"}` to `http://localhost:3000/users`
+3. Test GET: request `http://localhost:3000/users`
+
+Output: -
+
+Signature:   Date:
+
+Slip no:8
+Q1. Create a simple Angular 13 application that fetches data from an API using HttpClient.
+Implement an Observable to fetch data from an API endpoint. [15 Marks]
+Steps to Create:
+1. Create Angular 13 project: `ng new angular-httpclient --routing=true --style=css` (Blog uses `ng new student`)
+2. Install in-memory web API: `npm install angular-in-memory-web-api@0.11.0 --legacy-peer-deps`
+3. Create `src/app/in-memory-data.service.ts` with student records
+4. Generate service `ng generate service studentdata` and implement `getBooks(): Observable<Student[]>` with `tap`,
+`filter`, and `map`
+5. Configure `HttpClientModule` and `HttpClientInMemoryWebApiModule` in `src/app/app.module.ts` and bind
+`students$ | async` in `src/app/app.component.html`
+Code (src/app/in-memory-data.service.ts):
+import { InMemoryDbService } from 'angular-in-memory-web-api';
+export class InMemoryDataService implements InMemoryDbService {
+createDb() {
+const students = [
+{ id: 11, grade:'A', name: 'Kale swapnil' },
+{ id: 12,grade:'A', name: 'Gaikwad sanjay' },
+{ id: 13, grade:'B',name: 'Sham Sundar' },
+{ id: 14, grade:'A',name: 'Pawar Kartik' },
+{ id: 15, grade:'B',name: 'Kadam ram' },
+{ id: 16,grade:'A', name: 'Ravi Sharma' }
+];
+return { students };
+}
+}
+Code (src/app/studentdata.service.ts):
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { map, filter, tap } from 'rxjs/operators';
+export interface Student {
+id: number;
+grade: string;
+name: string;
+}
+@Injectable({
+providedIn: 'root'
+
+})
+export class StudentdataService {
+private apiUrl = 'api/students'; // Adjust the URL to your actual endpoint
+constructor(private http: HttpClient) { }
+getBooks(): Observable<Student[]> {
+return this.http.get<Student[]>(this.apiUrl).pipe(
+// Log the raw data
+tap(data => console.log('Raw Data:', data)),
+// Ensure data is present and filter students with grade 'A'
+filter((students: Student[]) => students.length > 0),
+map((students: Student[]) =>
+students
+.filter(student => student.grade === 'A') // Only students with grade 'A'
+.map(student => ({
+...student,
+
+name: student.name.toUpperCase() // Capitalize names
+}))
+),
+// Log the transformed data
+tap(data => console.log('Transformed Data:', data))
+);
+}
+}
+Code (src/app/app.component.ts):
+import { Component,OnInit } from '@angular/core';
+import {StudentdataService, Student} from './studentdata.service'
+import { Observable } from 'rxjs';
+@Component({
+selector: 'app-root',
+templateUrl: './app.component.html',
+styleUrls: ['./app.component.css']
+})
+export class AppComponent implements OnInit {
+title = 'student';
+students$!:Observable<Student[]>;
+
+constructor(private studentds: StudentdataService) { }
+ngOnInit(): void {
+this.students$=this.studentds.getBooks();
+}
+}
+Code (src/app/app.module.ts):
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+//import
+import { HttpClientModule } from '@angular/common/http';
+import { HttpClientInMemoryWebApiModule } from 'angular-in-memory-web-api';
+import { InMemoryDataService } from './in-memory-data.service';
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+@NgModule({
+declarations: [
+AppComponent
+],
+imports: [
+BrowserModule,
+AppRoutingModule,
+BrowserModule,
+HttpClientModule,
+HttpClientInMemoryWebApiModule.forRoot(InMemoryDataService)
+],
+providers: [],
+bootstrap: [AppComponent]
+})
+export class AppModule { }
+Code (src/app/app.component.html):
+<h1>Heroes</h1>
+<ul>
+<li *ngFor="let student of students$ | async">
+{{student.id}} {{ student.name }}</li>
+</ul>
+
+Steps to Execute:
+1. Run `ng serve -o`
+2. Open `http://localhost:4200/` and observe Grade 'A' students rendered in uppercase
+3. Inspect browser F12 console for `Raw Data:` and `Transformed Data:` Observable logs
+
+Output: -
+
+Signature:   Date:
+
+Q2. Develop an Express.js application that defines routes for Create, Update operations on a resource
+(Employee). [15 Marks]
+Steps to Create:
+1. Create project directory: `mkdir express-employees && cd express-employees && npm init -y`
+2. Install Express: `npm install express`
+3. Implement `POST /employees` route to add employee records (`name`, `salary`) in `server.js`
+4. Implement `PUT /employees/:id` route to update existing employee fields and `GET /employees` to list records
+Code (server.js):
+const express = require('express');
+
+const app = express();
+const port = 3000;
+
+// Middleware to parse JSON data
+app.use(express.json());
+
+// In-memory employee data
+let employees = [];
+
+// ------------------------------------
+// CREATE - Add a new employee
+// ------------------------------------
+app.post('/employees', (req, res) => {
+
+    // Get employee data from request body
+    const { name, salary } = req.body;
+
+    // Validate input
+    if (!name || !salary) {
+        return res.status(400).json({
+            message: 'Name and salary are required.'
+        });
+    }
+
+    // Create new employee
+    const newEmployee = {
+        id: employees.length + 1,
+        name: name,
+        salary: salary
+    };
+
+    // Add employee to array
+    employees.push(newEmployee);
+
+    // Send response
+    res.status(201).json({
+        message: 'Employee created successfully',
+        employee: newEmployee
+    });
+});
+
+// ------------------------------------
+// UPDATE - Update an employee
+// ------------------------------------
+app.put('/employees/:id', (req, res) => {
+
+    const id = parseInt(req.params.id);
+
+    const employee = employees.find(e => e.id === id);
+
+    if (!employee) {
+        return res.status(404).json({
+            message: 'Employee not found.'
+        });
+    }
+
+    const { name, salary } = req.body;
+    if (name) employee.name = name;
+    if (salary) employee.salary = salary;
+
+    res.status(200).json({
+        message: 'Employee updated successfully',
+        employee: employee
+    });
+});
+
+// ------------------------------------
+// READ - Get all employees
+// ------------------------------------
+app.get('/employees', (req, res) => {
+
+    res.status(200).json(employees);
+
+});
+
+// ------------------------------------
+// Start the server
+// ------------------------------------
+app.listen(port, () => {
+
+    console.log(`Server is running on http://localhost:${port}`);
+
+});
+Steps to Execute:
+1. Run `node server.js`
+2. Execute POST to `http://localhost:3000/employees` with `{"name":"Amit","salary":50000}`
+3. Execute PUT to `http://localhost:3000/employees/1` with `{"salary":60000}`
+
+Output: -
+
+Signature:   Date:
+
+Slip no:9
+Q1. Find a company with a workforce greater than 30 in the array. (Using find by id method). [15
+Marks]
+Steps to Create:
+1. Create Angular 13 project: `ng new company-workforce --routing=false --style=css`
+2. Initialize `companies` array in `src/app/app.component.ts`
+3. Execute search query via `this.companies.find(c => c.workforce > 30)`
+4. Bind found company properties in `src/app/app.component.html` with `ng-template #notFound`
+Code (src/app/app.component.ts):
+import { Component } from '@angular/core';
+interface Company {
+  id: number;
+  name: string;
+  workforce: number;
+}
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  companies: Company[] = [
+    { id: 1, name: 'Alpha Corp', workforce: 25 },
+    { id: 2, name: 'Beta Ltd', workforce: 45 },
+    { id: 3, name: 'Gamma LLC', workforce: 30 }
+  ];
+  foundCompany?: Company;
+  findCompany(): void {
+    this.foundCompany = this.companies.find(c => c.workforce > 30);
+  }
+}
+Code (src/app/app.component.html):
+<div class="container">
+<h2>Company Search by Workforce</h2>
+<button (click)="findCompany()">
+Find Company with Workforce > 30
+</button>
+<div *ngIf="foundCompany; else notFound">
+<h3>Found Company:</h3>
+<p><strong>ID:</strong> {{ foundCompany.id }}</p>
+<p><strong>Name:</strong> {{ foundCompany.name }}</p>
+<p><strong>Workforce:</strong> {{ foundCompany.workforce }}</p>
+</div>
+<ng-template #notFound>
+<p>No company found with workforce greater than 30.</p>
+</ng-template>
+</div>
+Steps to Execute:
+1. Start application: `ng serve -o`
+2. Visit `http://localhost:4200/` and click search button
+3. Verify Beta Ltd with workforce 45 appears
+
+Output: -
+
+Signature:   Date:
+
+Q2. Create Express.js application to include middleware for parsing request bodies (e.g., JSON, form
+data) and validating input data. Send appropriate JSON responses for success and error cases. [15
+Marks]
+Steps to Create:
+1. Set up project: `mkdir express-validator-app && cd express-validator-app && npm init -y`
+2. Install packages: `npm install express express-validator`
+3. Mount `express.json()` and `express.urlencoded({ extended: true })` middleware in `server.js`
+4. Add validation rules on `POST /submit` for `username` and `email`, plus error handling middleware
+Code (server.js):
+const express = require('express');
+const { body, validationResult } = require('express-validator');
+
+const app = express();
+const port = 3000;
+
+// Middleware to parse JSON bodies
+app.use(express.json());
+
+// Middleware to parse URL-encoded bodies
+app.use(express.urlencoded({ extended: true }));
+
+// Example route with input validation
+app.post(
+  '/submit',
+  [
+    body('username')
+      .isString()
+      .trim()
+      .notEmpty()
+      .withMessage('Username is required'),
+    body('email')
+      .isEmail()
+      .withMessage('Must be a valid email address'),
+  ],
+  (req, res) => {
+    // Check for validation errors
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        success: false,
+        errors: errors.array(),
+      });
+    }
+
+    // Process the valid data
+    const { username, email } = req.body;
+
+    res.status(200).json({
+      success: true,
+      message: 'Data received successfully!',
+      data: { username, email },
+    });
+  }
+);
+
+// Error Handling Middleware
+
+app.use((err, req, res, next) => {
+  console.error(err.stack); // Log the error stack for debugging
+  res.status(500).json({
+    success: false,
+    message: 'Something went wrong!',
+  });
+});
+
+// Start the server
+app.listen(port, () => {
+  console.log(`Server is running on http://localhost:${port}`);
+});
+Steps to Execute:
+1. Start server: `node server.js`
+2. Send valid POST JSON (`username`, `email`) to `http://localhost:3000/submit`
+3. Send invalid payload to verify HTTP 400 `{"success":false,"errors":[...]}` response
+
+Output: -
+
+Signature:   Date:
+
+Slip no:10
+Q1. Implement a simple server using Node.js. [15 Marks]
+Steps to Create:
+1. Create project directory: `mkdir node-server && cd node-server && npm init -y`
+2. Create `Netw.js` using `net.createServer()` listening on port `3000`
+3. Handle `data`, `end`, and `error` events for concurrent client connections
+4. Create `C1.js` and `c2.js` client scripts connecting to port `3000`
+Code (Netw.js):
+const net = require('net');
+
+// Create the server
+const server = net.createServer((socket) => {
+    console.log('Client connected');
+
+    // Handle incoming data from the client
+    socket.on('data', (data) => {
+        console.log(`Client says: ${data}`);
+        socket.write(`Server received: ${data}`);
+    });
+
+    // Handle client disconnection
+    socket.on('end', () => {
+        console.log('Client disconnected');
+    });
+
+    // Handle errors
+    socket.on('error', (err) => {
+        console.log(`Error: ${err.message}`);
+    });
+});
+
+// Server listens on port 3000
+server.listen(3000, () => {
+    console.log('Server is listening on port 3000');
+});
+Code (C1.js):
+const net = require('net');
+
+// Connect to the server
+const client = net.createConnection({ port: 3000 }, () => {
+    console.log('Connected to server');
+    client.write('Hello from Client!');
+});
+
+// Receive data from the server
+client.on('data', (data) => {
+    console.log(`Server says: ${data}`);
+    client.end(); // Disconnect after receiving response
+});
+
+// Handle client disconnection
+client.on('end', () => {
+    console.log('Disconnected from server');
+});
+
+Code (c2.js):
+const net = require('net');
+
+// Connect to the server
+const client = net.createConnection({ port: 3000 }, () => {
+    console.log('Connected to server');
+    client.write('Hello from Client 2..........!');
+});
+
+// Receive data from the server
+client.on('data', (data) => {
+    console.log(`Server says: ${data}`);
+    client.end(); // Disconnect after receiving response
+});
+
+// Handle client disconnection
+client.on('end', () => {
+    console.log('Disconnected from server');
+});
+Steps to Execute:
+1. Run `node Netw.js` in Terminal 1
+2. Run `node C1.js` and `node c2.js` in Terminal 2
+3. Verify TCP server echoes messages from both clients
+
+Output: -
+
+Signature:   Date:
+
+Q2. Extend the previous Express.js application to include middleware for parsing request bodies (e.g.,
+JSON, form data) and validating input data. Send appropriate JSON responses for success and error
+cases. [15 Marks]
+Steps to Create:
+1. Create directory: `mkdir express-middleware-extend && cd express-middleware-extend && npm init -y`
+2. Install packages: `npm install express express-validator`
+3. Mount `express.json()` and `express.urlencoded({ extended: true })` middleware in `server.js`
+4. Validate `username` and `email` in `POST /submit` and include Express error handling middleware
+Code (server.js):
+const express = require('express');
+const { body, validationResult } = require('express-validator');
+
+const app = express();
+const port = 3000;
+
+// Middleware to parse JSON bodies
+app.use(express.json());
+
+// Middleware to parse URL-encoded bodies
+app.use(express.urlencoded({ extended: true }));
+
+// Example route with input validation
+app.post(
+  '/submit',
+  [
+    body('username')
+      .isString()
+      .trim()
+      .notEmpty()
+      .withMessage('Username is required'),
+    body('email')
+      .isEmail()
+      .withMessage('Must be a valid email address'),
+  ],
+  (req, res) => {
+    // Check for validation errors
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        success: false,
+        errors: errors.array(),
+      });
+    }
+
+    // Process the valid data
+    const { username, email } = req.body;
+
+    res.status(200).json({
+      success: true,
+      message: 'Data received successfully!',
+      data: { username, email },
+    });
+  }
+);
+
+// Error Handling Middleware
+
+app.use((err, req, res, next) => {
+  console.error(err.stack); // Log the error stack for debugging
+  res.status(500).json({
+    success: false,
+    message: 'Something went wrong!',
+  });
+});
+
+// Start the server
+app.listen(port, () => {
+  console.log(`Server is running on http://localhost:${port}`);
+});
+Steps to Execute:
+1. Start server: `node server.js`
+2. Send valid POST JSON to `http://localhost:3000/submit`
+3. Send missing/invalid payload to verify HTTP 400 validation JSON response
+
+Output: -
+
+Signature:   Date:
+
+Slip no:11
+Q1. Develop an Express.js application that defines routes for Create operations on a resource (Movie).
+[15 Marks]
+Steps to Create:
+1. Create project: `mkdir express-movies && cd express-movies && npm init -y`
+2. Install Express: `npm install express`
+3. Mount `express.json()` middleware and define `POST /movies` (plus `GET /movies`) in `server.js`
+Code (server.js):
+const express = require('express');
+
+const app = express();
+const port = 3000;
+
+// Middleware to parse JSON data
+app.use(express.json());
+
+// In-memory movie data
+let movies = [];
+
+// ------------------------------------
+// CREATE - Add a new movie
+// ------------------------------------
+app.post('/movies', (req, res) => {
+
+    // Get movie data from request body
+    const { title, director } = req.body;
+
+    // Validate input
+    if (!title || !director) {
+        return res.status(400).json({
+            message: 'Title and director are required.'
+        });
+    }
+
+    // Create new movie
+    const newMovie = {
+        id: movies.length + 1,
+        title: title,
+        director: director
+    };
+
+    // Add movie to array
+    movies.push(newMovie);
+
+    // Send response
+    res.status(201).json({
+        message: 'Movie created successfully',
+        movie: newMovie
+    });
+});
+
+// ------------------------------------
+// READ - Get all movies
+// ------------------------------------
+app.get('/movies', (req, res) => {
+
+    res.status(200).json(movies);
+
+});
+
+// ------------------------------------
+// Start the server
+// ------------------------------------
+app.listen(port, () => {
+
+    console.log(`Server is running on http://localhost:${port}`);
+
+});
+Steps to Execute:
+1. Run `node server.js`
+2. Test POST to `http://localhost:3000/movies` with `{"title":"Inception","director":"Nolan"}`
+3. Test GET `http://localhost:3000/movies`
+
+Output: -
+
+Signature:   Date:
+
+Q2. Create Angular 13 application that print the name of students who play basketball using filter
+and map method. [15 Marks]
+Steps to Create:
+1. Create Angular 13 project: `ng new basketball-app --routing=false --style=css`
+2. Define `students` array containing `name` and `sport` in `src/app/app.component.ts`
+3. Chain `.filter(student => student.sport === 'Basketball').map(student => student.name)`
+4. Render `basketballPlayers` in `src/app/app.component.html` using `*ngFor`
+Code (src/app/app.component.ts):
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+
+  students = [
+    { name: 'Amit', sport: 'Cricket' },
+    { name: 'Sneha', sport: 'Basketball' },
+    { name: 'Rahul', sport: 'Football' },
+    { name: 'Priya', sport: 'Basketball' },
+    { name: 'Neha', sport: 'Badminton' },
+    { name: 'Akshay', sport: 'Basketball' }
+  ];
+
+  basketballPlayers = this.students
+    .filter(student => student.sport === 'Basketball')
+    .map(student => student.name);
+}
+Code (src/app/app.component.html):
+<h1>Students Who Play Basketball</h1>
+
+<ul>
+  <li *ngFor="let student of basketballPlayers">
+    {{ student }}
+  </li>
+</ul>
+Steps to Execute:
+1. Run `ng serve -o`
+2. Navigate to `http://localhost:4200/`
+3. Verify filtered basketball players (Sneha, Priya, Akshay) appear on screen
+
+Output: -
+
+Signature:   Date:
+
+Slip no:12
+Q1. Write an Angular 13 component to print details of Employee (employee name, employee Id, Pin
+code, address etc.) in tabular form using *ngFor. [15 Marks]
+Steps to Create:
+1. Create Angular 13 app: `ng new employee-details --routing=true --style=css`
+2. Define `Employee` interface (`name`, `empId`, `pinCode`, `address`) and `employees` array in
+`src/app/app.component.ts`
+3. Render table in `src/app/app.component.html` using `*ngFor="let emp of employees"`
+4. Import `FormsModule` and `AppRoutingModule` in `src/app/app.module.ts`
+Code (src/app/app.component.ts):
+import { Component } from '@angular/core';
+interface Employee {
+  name: string;
+  empId: number;
+  pinCode: string;
+  address: string;
+}
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  employees: Employee[] = [
+    {
+      name: 'Ramesh Kulkarni',
+      empId: 101,
+      pinCode: '411038',
+      address: 'Chinchwad'
+    },
+    {
+      name: 'Priya Joshi',
+      empId: 102,
+      pinCode: '411019',
+      address: 'Pimpri'
+    },
+    {
+      name: 'Sanjay Shinde',
+      empId: 103,
+      pinCode: '411004',
+      address: 'Pune'
+    },
+  ];
+}
+Code (src/app/app.component.html):
+<div>
+<h2>Employee Details</h2>
+<table>
+<thead>
+<tr>
+<th>Employee Name</th>
+<th>Employee ID</th>
+<th>Pin Code</th>
+<th>Address</th>
+</tr>
+
+</thead>
+<tbody>
+<tr *ngFor="let emp of employees">
+<td>{{ emp.name }}</td>
+<td>{{ emp.empId }}</td>
+<td>{{ emp.pinCode }}</td>
+<td>{{ emp.address }}</td>
+</tr>
+</tbody>
+</table>
+</div>
+Code (src/app/app.module.ts):
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,FormsModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+Steps to Execute:
+1. Start application: `ng serve -o`
+2. Navigate to `http://localhost:4200/`
+3. Inspect employee table with Employee Name, Employee ID, Pin Code, and Address
+
+Output: -
+
+Signature:   Date:
+
+Q2. Develop an Express.js application that defines routes for Create operations on a resource (User).
+[15 Marks]
+Steps to Create:
+1. Initialize project: `mkdir express-users && cd express-users && npm init -y`
+2. Install Express: `npm install express`
+3. Configure `express.json()` middleware and implement `POST /users` (plus `GET /users`) in `server.js`
+Code (server.js):
+const express = require('express');
+
+const app = express();
+const port = 3000;
+
+// Middleware to parse JSON data
+app.use(express.json());
+
+// In-memory user data
+let users = [];
+
+// ------------------------------------
+// CREATE - Add a new user
+// ------------------------------------
+app.post('/users', (req, res) => {
+
+    // Get user data from request body
+    const { name, email } = req.body;
+
+    // Validate input
+    if (!name || !email) {
+        return res.status(400).json({
+            message: 'Name and email are required.'
+        });
+    }
+
+    // Create new user
+    const newUser = {
+        id: users.length + 1,
+        name: name,
+        email: email
+    };
+
+    // Add user to array
+    users.push(newUser);
+
+    // Send response
+    res.status(201).json({
+        message: 'User created successfully',
+        user: newUser
+    });
+});
+
+// ------------------------------------
+// READ - Get all users
+// ------------------------------------
+app.get('/users', (req, res) => {
+
+    res.status(200).json(users);
+
+});
+
+// ------------------------------------
+// Start the server
+// ------------------------------------
+app.listen(port, () => {
+
+    console.log(`Server is running on http://localhost:${port}`);
+
+});
+Steps to Execute:
+1. Execute server: `node server.js`
+2. Test POST to `http://localhost:3000/users` with `{"name":"Kavita","email":"kavita@example.com"}`
+3. Test GET `http://localhost:3000/users`
+
+Output: -
+
+Signature:   Date:
+
+Slip no:13
+Q1. Extend the previous Express.js application to include middleware for parsing request bodies (e.g.,
+JSON, form data) and validating input data. Send appropriate JSON responses for success and error
+cases. [15 Marks]
+Steps to Create:
+1. Configure project: `mkdir express-middleware-validation && cd express-middleware-validation && npm init -y`
+2. Install packages: `npm install express express-validator`
+3. Mount `express.json()` and `express.urlencoded({ extended: true })` middleware in `server.js`
+4. Apply `express-validator` checks for `username` and `email` in `POST /submit` and return success/error JSON
+Code (server.js):
+const express = require('express');
+const { body, validationResult } = require('express-validator');
+
+const app = express();
+const port = 3000;
+
+// Middleware to parse JSON bodies
+app.use(express.json());
+
+// Middleware to parse URL-encoded bodies
+app.use(express.urlencoded({ extended: true }));
+
+// Example route with input validation
+app.post(
+  '/submit',
+  [
+    body('username')
+      .isString()
+      .trim()
+      .notEmpty()
+      .withMessage('Username is required'),
+    body('email')
+      .isEmail()
+      .withMessage('Must be a valid email address'),
+  ],
+  (req, res) => {
+    // Check for validation errors
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        success: false,
+        errors: errors.array(),
+      });
+    }
+
+    // Process the valid data
+    const { username, email } = req.body;
+
+    res.status(200).json({
+      success: true,
+      message: 'Data received successfully!',
+      data: { username, email },
+    });
+  }
+
+);
+
+// Error Handling Middleware
+app.use((err, req, res, next) => {
+  console.error(err.stack); // Log the error stack for debugging
+  res.status(500).json({
+    success: false,
+    message: 'Something went wrong!',
+  });
+});
+
+// Start the server
+app.listen(port, () => {
+  console.log(`Server is running on http://localhost:${port}`);
+});
+Steps to Execute:
+1. Run `node server.js`
+2. Send valid POST payload (`username`, `email`) to `http://localhost:3000/submit`
+3. Verify HTTP 200 JSON success response and HTTP 400 error response on invalid input
+
+Output: -
+
+Signature:   Date:
+
+Q2. Create a simple Angular 13 component that takes input data and displays it. [15 Marks]
+Steps to Create:
+1. Create Angular 13 project: `ng new input-component-app --routing=false --style=css`
+2. Generate child component: `ng g c user`
+3. Define `@Input() userName!: string;` and `@Input() userEmail!: string;` in `src/app/user/user.component.ts`
+4. Render inputs in `src/app/user/user.component.html` and bind `<app-user [userName]="name"
+[userEmail]="email"></app-user>` in `src/app/app.component.html`
+Code (src/app/user/user.component.ts):
+import { Component, OnInit, Input } from '@angular/core';
+@Component({
+  selector: 'app-user',
+  templateUrl: './user.component.html',
+  styleUrls: ['./user.component.css']
+})
+export class UserComponent implements OnInit {
+  @Input() userName!: string;
+  @Input() userEmail!: string;
+  constructor() { }
+  ngOnInit(): void {
+    console.log("Username:", this.userName);
+    console.log("User Email:", this.userEmail);
+  }
+}
+Code (src/app/user/user.component.html):
+<h3>User Info</h3>
+<p>Name: {{ userName }}</p>
+<p>Email: {{ userEmail }}</p>
+Code (src/app/app.component.ts):
+import { Component } from '@angular/core';
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  title = 'inputcomponent';
+  name = 'Soham kale';
+  email = 'soham.kale@example.com';
+}
+Code (src/app/app.component.html):
+<h2>{{ title }}</h2>
+<!-- Passing data to child component -->
+<app-user [userName]="name" [userEmail]="email"></app-user>
+Steps to Execute:
+1. Run `ng serve -o`
+2. Visit `http://localhost:4200/`
+3. Verify parent data (`Soham kale`, `soham.kale@example.com`) displays in child component
+
+Output: -
+
+Signature:   Date:
+
+Slip no:14
+Q1. Create Angular 13 application that print the name of students who got 85% using filter and map
+method. [15 Marks]
+Steps to Create:
+1. Create Angular 13 app: `ng new students-85-percent --routing=false --style=css`
+2. Define `Student` interface (`name`, `percentage`) and populate `students` array in `src/app/app.component.ts`
+3. Inside `ngOnInit()`, filter students where `s.percentage === 85` and map to `s.name`
+4. Render `studentsWith85` in `src/app/app.component.html` using `*ngFor`
+Code (src/app/app.component.ts):
+import { Component, OnInit } from '@angular/core';
+
+interface Student {
+  name: string;
+  percentage: number;
+}
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent implements OnInit {
+  students: Student[] = [
+    { name: 'Ram', percentage: 90 },
+    { name: 'Sunil', percentage: 85 },
+    { name: 'Suresh', percentage: 82 },
+    { name: 'Mona', percentage: 85 },
+    { name: 'Sona', percentage: 78 },
+  ];
+
+  studentsWith85: string[] = [];
+
+  ngOnInit(): void {
+    this.studentsWith85 = this.students
+      // filter those whose percentage is exactly 85
+      .filter(s => s.percentage === 85)
+      // then map to just the names
+      .map(s => s.name);
+  }
+}
+Code (src/app/app.component.html):
+<h2>Students who got 85%</h2>
+<ul>
+  <li *ngFor="let name of studentsWith85">{{ name }}</li>
+</ul>
+Steps to Execute:
+1. Run `ng serve -o`
+2. Open `http://localhost:4200/`
+3. Confirm students with 85% (Sunil and Mona) are displayed
+
+Output: -
+
+Signature:   Date:
+
+Q2. Develop an Express.js application that defines routes for Create, Update operations on a resource
+(Employee). [15 Marks]
+Steps to Create:
+1. Create project: `mkdir express-employees && cd express-employees && npm init -y`
+2. Install Express: `npm install express`
+3. Mount `express.json()` and define `POST /employees`, `PUT /employees/:id`, and `GET /employees` in `server.js`
+Code (server.js):
+const express = require('express');
+
+const app = express();
+const port = 3000;
+
+// Middleware to parse JSON data
+app.use(express.json());
+
+// In-memory employee data
+let employees = [];
+
+// ------------------------------------
+// CREATE - Add a new employee
+// ------------------------------------
+app.post('/employees', (req, res) => {
+
+    // Get employee data from request body
+    const { name, salary } = req.body;
+
+    // Validate input
+    if (!name || !salary) {
+        return res.status(400).json({
+            message: 'Name and salary are required.'
+        });
+    }
+
+    // Create new employee
+    const newEmployee = {
+        id: employees.length + 1,
+        name: name,
+        salary: salary
+    };
+
+    // Add employee to array
+    employees.push(newEmployee);
+
+    // Send response
+    res.status(201).json({
+        message: 'Employee created successfully',
+        employee: newEmployee
+    });
+});
+
+// ------------------------------------
+// UPDATE - Update an employee
+// ------------------------------------
+app.put('/employees/:id', (req, res) => {
+
+    const id = parseInt(req.params.id);
+    const employee = employees.find(e => e.id === id);
+
+    if (!employee) {
+        return res.status(404).json({
+            message: 'Employee not found.'
+        });
+    }
+
+    const { name, salary } = req.body;
+    if (name) employee.name = name;
+    if (salary) employee.salary = salary;
+
+    res.status(200).json({
+        message: 'Employee updated successfully',
+        employee: employee
+    });
+});
+
+// ------------------------------------
+// READ - Get all employees
+// ------------------------------------
+app.get('/employees', (req, res) => {
+
+    res.status(200).json(employees);
+
+});
+
+// ------------------------------------
+// Start the server
+// ------------------------------------
+app.listen(port, () => {
+
+    console.log(`Server is running on http://localhost:${port}`);
+
+});
+Steps to Execute:
+1. Run `node server.js`
+2. Execute POST to `http://localhost:3000/employees` with `{"name":"Manish","salary":78000}`
+3. Execute PUT to `http://localhost:3000/employees/1` with `{"salary":82000}`
+
+Output: -
+
+Signature:   Date:
+
+Slip no:15
+Q1. Find an emp with a Salary greater than 25000 in the array. (Using find by id method). [15 Marks]
+Steps to Create:
+1. Create Angular 13 app: `ng new employee-salary-find --routing=false --style=css`
+2. Populate `employees` array in `src/app/app.component.ts`
+3. Evaluate first qualifying employee using `this.employees.find(e => e.salary > 25000)`
+4. Display matched employee in `src/app/app.component.html` with `*ngIf="emp"`
+Code (src/app/app.component.ts):
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+
+  employees = [
+    { id: 101, name: 'Amit', salary: 22000 },
+    { id: 102, name: 'Sneha', salary: 30000 },
+    { id: 103, name: 'Rahul', salary: 28000 },
+    { id: 104, name: 'Priya', salary: 20000 }
+  ];
+
+  emp = this.employees.find(e => e.salary > 25000);
+}
+Code (src/app/app.component.html):
+<h2>Employee with Salary Greater Than 25000</h2>
+
+<p *ngIf="emp">
+  ID: {{ emp.id }} <br>
+  Name: {{ emp.name }} <br>
+  Salary: {{ emp.salary }}
+</p>
+Steps to Execute:
+1. Execute `ng serve -o`
+2. Navigate to `http://localhost:4200/`
+3. Confirm Sneha (ID: 102, Salary: 30000) is retrieved and displayed
+
+Output: -
+
+Signature:   Date:
+
+Q2. Create Angular 13 application that print the name of students who got 85% using filter and map
+method. [15 Marks]
+Steps to Create:
+1. Create project: `ng new students-85-percent --routing=false --style=css`
+2. Declare `Student` interface and `students` array in `src/app/app.component.ts`
+3. Filter records in `ngOnInit()` for `s.percentage === 85` and map to `s.name`
+4. Render `studentsWith85` list in `src/app/app.component.html` using `*ngFor`
+Code (src/app/app.component.ts):
+import { Component, OnInit } from '@angular/core';
+
+interface Student {
+  name: string;
+  percentage: number;
+}
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent implements OnInit {
+  students: Student[] = [
+    { name: 'Ram', percentage: 90 },
+    { name: 'Sunil', percentage: 85 },
+    { name: 'Suresh', percentage: 82 },
+    { name: 'Mona', percentage: 85 },
+    { name: 'Sona', percentage: 78 },
+  ];
+
+  studentsWith85: string[] = [];
+
+  ngOnInit(): void {
+    this.studentsWith85 = this.students
+      // filter those whose percentage is exactly 85
+      .filter(s => s.percentage === 85)
+      // then map to just the names
+      .map(s => s.name);
+  }
+}
+Code (src/app/app.component.html):
+<h2>Students who got 85%</h2>
+<ul>
+  <li *ngFor="let name of studentsWith85">{{ name }}</li>
+</ul>
+Steps to Execute:
+1. Execute `ng serve -o`
+2. Navigate to `http://localhost:4200/`
+3. Verify list shows Sunil and Mona
+
+Output: -
+
+Signature:   Date:
