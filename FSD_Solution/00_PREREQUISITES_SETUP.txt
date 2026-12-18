@@ -68,3 +68,40 @@ curl -X POST http://localhost:3000/submit \
 
 
 code . --no-sandbox --user-data-dir="/root/.vscode-root"
+
+
+
+
+
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { filter, map, tap } from 'rxjs/operators';
+
+export interface Student {
+  id: number;
+  grade: string;
+  name: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class StudentdataService {
+  private apiUrl = 'api/students';
+
+  constructor(private http: HttpClient) {}
+
+  getBooks(): Observable<Student[]> {
+    return this.http.get<Student[]>(this.apiUrl).pipe(
+      tap(d => console.log('Raw Data:', d)),
+      filter(s => s.length > 0),
+      map(s =>
+        s
+          .filter(x => x.grade === 'A')
+          .map(x => ({ ...x, name: x.name.toUpperCase() }))
+      ),
+      tap(d => console.log('Transformed Data:', d))
+    );
+  }
+}
